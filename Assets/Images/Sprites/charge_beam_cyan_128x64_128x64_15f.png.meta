@@ -1,0 +1,554 @@
+fileFormatVersion: 2
+guid: 56ee70f0f64198c4783b57f2f3ffea24
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8310962666126246309
+    second: charge_beam_cyan_128x64_128x64_15f_0
+  - first:
+      213: 7631088811122758971
+    second: charge_beam_cyan_128x64_128x64_15f_1
+  - first:
+      213: -3594056320800747684
+    second: charge_beam_cyan_128x64_128x64_15f_2
+  - first:
+      213: -8118532155638029860
+    second: charge_beam_cyan_128x64_128x64_15f_3
+  - first:
+      213: -821555417533238060
+    second: charge_beam_cyan_128x64_128x64_15f_4
+  - first:
+      213: -3997428523258764191
+    second: charge_beam_cyan_128x64_128x64_15f_5
+  - first:
+      213: 8976520911551777589
+    second: charge_beam_cyan_128x64_128x64_15f_6
+  - first:
+      213: -8903631028002148647
+    second: charge_beam_cyan_128x64_128x64_15f_7
+  - first:
+      213: -2191296473475176868
+    second: charge_beam_cyan_128x64_128x64_15f_8
+  - first:
+      213: -1280572357460223823
+    second: charge_beam_cyan_128x64_128x64_15f_9
+  - first:
+      213: -9037925223929697361
+    second: charge_beam_cyan_128x64_128x64_15f_10
+  - first:
+      213: 6299977880044277413
+    second: charge_beam_cyan_128x64_128x64_15f_11
+  - first:
+      213: 3742270685835619325
+    second: charge_beam_cyan_128x64_128x64_15f_12
+  - first:
+      213: 8778848675653342136
+    second: charge_beam_cyan_128x64_128x64_15f_13
+  - first:
+      213: -4902672623515332433
+    second: charge_beam_cyan_128x64_128x64_15f_14
+  - first:
+      213: 5742726683457943958
+    second: charge_beam_cyan_128x64_128x64_15f_15
+  - first:
+      213: 6924822889783769461
+    second: charge_beam_cyan_128x64_128x64_15f_16
+  - first:
+      213: -2125827120213523799
+    second: charge_beam_cyan_128x64_128x64_15f_17
+  - first:
+      213: 8823574299332076005
+    second: charge_beam_cyan_128x64_128x64_15f_18
+  - first:
+      213: 7490105509352003679
+    second: charge_beam_cyan_128x64_128x64_15f_19
+  - first:
+      213: -7194390624217158367
+    second: charge_beam_cyan_128x64_128x64_15f_20
+  - first:
+      213: 3001181921031820076
+    second: charge_beam_cyan_128x64_128x64_15f_21
+  - first:
+      213: -4294628841205037182
+    second: charge_beam_cyan_128x64_128x64_15f_22
+  - first:
+      213: 8968376768110255892
+    second: charge_beam_cyan_128x64_128x64_15f_23
+  - first:
+      213: 252406552347411004
+    second: charge_beam_cyan_128x64_128x64_15f_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 42
+        height: 64
+      alignment: 9
+      pivot: {x: 0.27055028, y: 0.49474177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ef2001d7789ac80800000000000000
+      internalID: -8310962666126246309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_1
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 0
+        width: 45
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b351e6ca7d217e960800000000000000
+      internalID: 7631088811122758971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_2
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 0
+        width: 41
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f8cef71d85f1ec0800000000000000
+      internalID: -3594056320800747684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_3
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 0
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd1eb9da40e255f80800000000000000
+      internalID: -8118532155638029860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_4
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 0
+        width: 40
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d432a653bf3994f0800000000000000
+      internalID: -821555417533238060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_5
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 0
+        width: 62
+        height: 64
+      alignment: 9
+      pivot: {x: 0.18130001, y: 0.50000006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 164a528ffe74688c0800000000000000
+      internalID: -3997428523258764191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_6
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 0
+        width: 126
+        height: 63
+      alignment: 9
+      pivot: {x: 0.07766385, y: 0.5098013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53bc8eb9532039c70800000000000000
+      internalID: 8976520911551777589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_7
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 0
+        width: 125
+        height: 64
+      alignment: 9
+      pivot: {x: 0.07517334, y: 0.50482404}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de29c4e0c2ff6480800000000000000
+      internalID: -8903631028002148647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_8
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 0
+        width: 124
+        height: 64
+      alignment: 9
+      pivot: {x: 0.061787266, y: 0.50000006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5622f4a773f691e0800000000000000
+      internalID: -2191296473475176868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_9
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 0
+        width: 124
+        height: 64
+      alignment: 9
+      pivot: {x: 0.069257185, y: 0.50000006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b81664c93e7a3ee0800000000000000
+      internalID: -1280572357460223823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_10
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 0
+        width: 123
+        height: 64
+      alignment: 9
+      pivot: {x: 0.055714678, y: 0.49517608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faba021d4e6d29280800000000000000
+      internalID: -9037925223929697361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_11
+      rect:
+        serializedVersion: 2
+        x: 1413
+        y: 0
+        width: 123
+        height: 64
+      alignment: 9
+      pivot: {x: 0.058225553, y: 0.49517608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae8bd0d0840e6750800000000000000
+      internalID: 6299977880044277413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_12
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 0
+        width: 123
+        height: 64
+      alignment: 9
+      pivot: {x: 0.058224563, y: 0.49517608}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbe6928c573fe330800000000000000
+      internalID: 3742270685835619325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_13
+      rect:
+        serializedVersion: 2
+        x: 1670
+        y: 0
+        width: 122
+        height: 64
+      alignment: 9
+      pivot: {x: 0.047315255, y: 0.5052778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3d931bb5cb4d970800000000000000
+      internalID: 8778848675653342136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: charge_beam_cyan_128x64_128x64_15f_14
+      rect:
+        serializedVersion: 2
+        x: 1798
+        y: 0
+        width: 122
+        height: 64
+      alignment: 9
+      pivot: {x: 0.04869805, y: 0.50000006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa01651793536fbb0800000000000000
+      internalID: -4902672623515332433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 32b2f104677e53143bdc4336143da959
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":15.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      charge_beam_cyan_128x64_128x64_15f_0: -8310962666126246309
+      charge_beam_cyan_128x64_128x64_15f_1: 7631088811122758971
+      charge_beam_cyan_128x64_128x64_15f_10: -9037925223929697361
+      charge_beam_cyan_128x64_128x64_15f_11: 6299977880044277413
+      charge_beam_cyan_128x64_128x64_15f_12: 3742270685835619325
+      charge_beam_cyan_128x64_128x64_15f_13: 8778848675653342136
+      charge_beam_cyan_128x64_128x64_15f_14: -4902672623515332433
+      charge_beam_cyan_128x64_128x64_15f_2: -3594056320800747684
+      charge_beam_cyan_128x64_128x64_15f_3: -8118532155638029860
+      charge_beam_cyan_128x64_128x64_15f_4: -821555417533238060
+      charge_beam_cyan_128x64_128x64_15f_5: -3997428523258764191
+      charge_beam_cyan_128x64_128x64_15f_6: 8976520911551777589
+      charge_beam_cyan_128x64_128x64_15f_7: -8903631028002148647
+      charge_beam_cyan_128x64_128x64_15f_8: -2191296473475176868
+      charge_beam_cyan_128x64_128x64_15f_9: -1280572357460223823
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,368 @@
+fileFormatVersion: 2
+guid: aa02cccb7570e2f4e9e407079425183d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -665755723799692960
+    second: FlameOrange_0
+  - first:
+      213: -1956116837707117792
+    second: FlameOrange_1
+  - first:
+      213: -86596193999812606
+    second: FlameOrange_2
+  - first:
+      213: 3656773071065732042
+    second: FlameOrange_3
+  - first:
+      213: 6217918204469184907
+    second: FlameOrange_4
+  - first:
+      213: -8937597226679299272
+    second: FlameOrange_5
+  - first:
+      213: 7276392757013402531
+    second: FlameOrange_6
+  - first:
+      213: 6575892318775681342
+    second: FlameOrange_7
+  - first:
+      213: 1251928927795412808
+    second: FlameOrange_8
+  - first:
+      213: 1824213378588823425
+    second: FlameOrange_9
+  - first:
+      213: 3171395174894293590
+    second: FlameOrange_10
+  - first:
+      213: -6276953080934944381
+    second: FlameOrange_11
+  - first:
+      213: -3972420767071630946
+    second: FlameOrange_12
+  - first:
+      213: 5331071034184206407
+    second: FlameOrange_13
+  - first:
+      213: 2218135781934507779
+    second: FlameOrange_14
+  - first:
+      213: 6771360873938706111
+    second: FlameOrange_15
+  - first:
+      213: 419429306156812574
+    second: FlameOrange_16
+  - first:
+      213: -4715756409556972938
+    second: FlameOrange_17
+  - first:
+      213: 1674478720265480356
+    second: FlameOrange_18
+  - first:
+      213: 7822654613976525927
+    second: FlameOrange_19
+  - first:
+      213: -6114927089991247121
+    second: FlameOrange_20
+  - first:
+      213: -5388596255006105065
+    second: FlameOrange_21
+  - first:
+      213: 2856032883438705126
+    second: FlameOrange_22
+  - first:
+      213: -2404599433264989455
+    second: FlameOrange_23
+  - first:
+      213: 6531926575136781231
+    second: FlameOrange_24
+  - first:
+      213: -6595576632532643630
+    second: FlameOrange_25
+  - first:
+      213: 5861464668547527003
+    second: FlameOrange_26
+  - first:
+      213: -2765913631964146442
+    second: FlameOrange_27
+  - first:
+      213: 2882444369570009376
+    second: FlameOrange_28
+  - first:
+      213: -10336473159747272
+    second: FlameOrange_29
+  - first:
+      213: 5502551157373539683
+    second: FlameOrange_30
+  - first:
+      213: 3277289642311730705
+    second: FlameOrange_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FlameOrange_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 144
+        height: 451
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0697cbf42b2c2c6f0800000000000000
+      internalID: -665755723799692960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameOrange_1
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 0
+        width: 146
+        height: 451
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f582cc4ae9f1b14e8ef80bd415c5486
+      internalID: -1956116837707117792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameOrange_2
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 0
+        width: 146
+        height: 451
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: affcdf0a811c3d9458dcd86cb0a3b450
+      internalID: -86596193999812606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameOrange_3
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 0
+        width: 147
+        height: 451
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fde98ae7d5196f64c887576497c9dc0b
+      internalID: 3656773071065732042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameOrange_4
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 149
+        height: 451
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c8e27a708451774c852e93d4b7fd417
+      internalID: 6217918204469184907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameOrange_5
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 0
+        width: 146
+        height: 451
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ed2e1354c73ab6449620175edb65b7c
+      internalID: -8937597226679299272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 000ddffa1fb647d4cba6834fef9f08ea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":224.0,"y":451.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FlameOrange_0: -665755723799692960
+      FlameOrange_1: -1956116837707117792
+      FlameOrange_2: -86596193999812606
+      FlameOrange_3: 3656773071065732042
+      FlameOrange_4: 6217918204469184907
+      FlameOrange_5: -8937597226679299272
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

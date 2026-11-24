@@ -1,0 +1,368 @@
+fileFormatVersion: 2
+guid: 32c77c06f2fbc024da5614d515dfc851
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 486330723745918238
+    second: FlameBlue_0
+  - first:
+      213: 3431635501537413901
+    second: FlameBlue_1
+  - first:
+      213: 3416370749712230757
+    second: FlameBlue_2
+  - first:
+      213: 7342797241957134082
+    second: FlameBlue_3
+  - first:
+      213: 1565712551208809997
+    second: FlameBlue_4
+  - first:
+      213: 1925895180725141468
+    second: FlameBlue_5
+  - first:
+      213: 4376191604594300049
+    second: FlameBlue_6
+  - first:
+      213: -3737450386589949814
+    second: FlameBlue_7
+  - first:
+      213: 5254724017143009764
+    second: FlameBlue_8
+  - first:
+      213: -6140557938798266967
+    second: FlameBlue_9
+  - first:
+      213: -6353787512948478448
+    second: FlameBlue_10
+  - first:
+      213: -4291900491301674483
+    second: FlameBlue_11
+  - first:
+      213: -7297796217350667186
+    second: FlameBlue_12
+  - first:
+      213: 5312924203224784142
+    second: FlameBlue_13
+  - first:
+      213: -3498561637215040233
+    second: FlameBlue_14
+  - first:
+      213: 4842223591456337859
+    second: FlameBlue_15
+  - first:
+      213: 6017518002831086441
+    second: FlameBlue_16
+  - first:
+      213: -1722387901577282480
+    second: FlameBlue_17
+  - first:
+      213: 6605489221794382501
+    second: FlameBlue_18
+  - first:
+      213: 4712129902977647090
+    second: FlameBlue_19
+  - first:
+      213: -1546267738947952079
+    second: FlameBlue_20
+  - first:
+      213: 5616657538166125468
+    second: FlameBlue_21
+  - first:
+      213: -9112178544468269279
+    second: FlameBlue_22
+  - first:
+      213: -3284467894721474450
+    second: FlameBlue_23
+  - first:
+      213: -967153497469129254
+    second: FlameBlue_24
+  - first:
+      213: 5293412424635112090
+    second: FlameBlue_25
+  - first:
+      213: 4303586007179676462
+    second: FlameBlue_26
+  - first:
+      213: -55183468303366784
+    second: FlameBlue_27
+  - first:
+      213: -9151772008793928594
+    second: FlameBlue_28
+  - first:
+      213: -9166404866586519622
+    second: FlameBlue_29
+  - first:
+      213: 8289362126754081996
+    second: FlameBlue_30
+  - first:
+      213: -8478539901790149118
+    second: FlameBlue_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FlameBlue_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 147
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1deb30773bcfb600800000000000000
+      internalID: 486330723745918238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameBlue_1
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 0
+        width: 148
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bc1cb9e4e9f9f20800000000000000
+      internalID: 3431635501537413901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameBlue_2
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 0
+        width: 149
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569e1ad9813696f20800000000000000
+      internalID: 3416370749712230757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameBlue_3
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 0
+        width: 149
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fa290103bd6e560800000000000000
+      internalID: 7342797241957134082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameBlue_4
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 0
+        width: 147
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06fb2315478ab510800000000000000
+      internalID: 1565712551208809997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FlameBlue_5
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 144
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf32c986772aba10800000000000000
+      internalID: 1925895180725141468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 17b461383d54c5043853767631eb9aa2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":224.0,"y":450.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FlameBlue_0: 486330723745918238
+      FlameBlue_1: 3431635501537413901
+      FlameBlue_2: 3416370749712230757
+      FlameBlue_3: 7342797241957134082
+      FlameBlue_4: 1565712551208809997
+      FlameBlue_5: 1925895180725141468
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
