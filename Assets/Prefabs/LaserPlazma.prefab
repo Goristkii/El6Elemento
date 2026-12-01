@@ -182,5 +182,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MisilBehaviour
   propietario: 0
   misilTime: 1.5
-  danio: 999
+  danio: 18
   perforante: 1
+  orientacionSprite: {x: -1, y: 0}
+  rotarHaciaDireccion: 1
+  homingStrength: 0
+  homingDuration: 0

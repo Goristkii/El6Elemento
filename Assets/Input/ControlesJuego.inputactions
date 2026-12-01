@@ -35,16 +35,6 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
-                },
-                {
-                    "name": "Saltar",
-                    "type": "Button",
-                    "id": "d069ec75-5646-44c4-afde-b61ddcc2c30b",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
                 }
             ],
             "bindings": [
@@ -122,17 +112,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Disparar",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "40fa8a40-1be7-4b27-a0ea-514c13c9801e",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Saltar",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

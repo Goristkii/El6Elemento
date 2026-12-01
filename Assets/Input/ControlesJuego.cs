@@ -121,16 +121,6 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
-                },
-                {
-                    ""name"": ""Saltar"",
-                    ""type"": ""Button"",
-                    ""id"": ""d069ec75-5646-44c4-afde-b61ddcc2c30b"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -213,17 +203,6 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""40fa8a40-1be7-4b27-a0ea-514c13c9801e"",
-                    ""path"": ""<Keyboard>/space"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Saltar"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""fd17cf13-5e59-40af-a3db-52c12fca1284"",
                     ""path"": ""<Keyboard>/leftShift"",
                     ""interactions"": """",
@@ -243,7 +222,6 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
         m_Jugador_Movimiento = m_Jugador.FindAction("Movimiento", throwIfNotFound: true);
         m_Jugador_Disparar = m_Jugador.FindAction("Disparar", throwIfNotFound: true);
         m_Jugador_Boost = m_Jugador.FindAction("Boost", throwIfNotFound: true);
-        m_Jugador_Saltar = m_Jugador.FindAction("Saltar", throwIfNotFound: true);
     }
 
     ~@ControlesJuego()
@@ -327,7 +305,6 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
     private readonly InputAction m_Jugador_Movimiento;
     private readonly InputAction m_Jugador_Disparar;
     private readonly InputAction m_Jugador_Boost;
-    private readonly InputAction m_Jugador_Saltar;
     /// <summary>
     /// Provides access to input actions defined in input action map "Jugador".
     /// </summary>
@@ -351,10 +328,6 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Jugador/Boost".
         /// </summary>
         public InputAction @Boost => m_Wrapper.m_Jugador_Boost;
-        /// <summary>
-        /// Provides access to the underlying input action "Jugador/Saltar".
-        /// </summary>
-        public InputAction @Saltar => m_Wrapper.m_Jugador_Saltar;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -390,9 +363,6 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
             @Boost.started += instance.OnBoost;
             @Boost.performed += instance.OnBoost;
             @Boost.canceled += instance.OnBoost;
-            @Saltar.started += instance.OnSaltar;
-            @Saltar.performed += instance.OnSaltar;
-            @Saltar.canceled += instance.OnSaltar;
         }
 
         /// <summary>
@@ -413,9 +383,6 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
             @Boost.started -= instance.OnBoost;
             @Boost.performed -= instance.OnBoost;
             @Boost.canceled -= instance.OnBoost;
-            @Saltar.started -= instance.OnSaltar;
-            @Saltar.performed -= instance.OnSaltar;
-            @Saltar.canceled -= instance.OnSaltar;
         }
 
         /// <summary>
@@ -477,12 +444,5 @@ public partial class @ControlesJuego: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBoost(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Saltar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnSaltar(InputAction.CallbackContext context);
     }
 }

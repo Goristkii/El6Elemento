@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5474573434983586933
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9123441298714580545}
+  - component: {fileID: 7800332954724691895}
+  m_Layer: 0
+  m_Name: SoundEffectsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9123441298714580545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5474573434983586933}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7800332954724691895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5474573434983586933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b08373bbcd309bc4b89941cddac65887, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEffectsManager
+  sfxMasterVolume: 1
+  baseEnemiesExplosionClip: {fileID: 8300000, guid: a5f3c27a4f59f1642a703fd542679c52, type: 3}
+  baseEnemiesExplosionVolume: 0.75
+  bossExplodeClip: {fileID: 8300000, guid: 67f18d1cde713d143bfff46802e8252b, type: 3}
+  bossExplodeVolume: 0.85
+  dashClip: {fileID: 8300000, guid: 283e391d0d9ca6344ade8566f0f7f3b2, type: 3}
+  dashVolume: 0.7
+  lazerGunClip: {fileID: 8300000, guid: b564614416371e4428f1cca902d5919d, type: 3}
+  lazerGunVolume: 0.75
+  hitClip: {fileID: 8300000, guid: b3f8da1d84fcb1542bf0080c24d4d601, type: 3}
+  hitVolume: 0.65
+  normalShotClip: {fileID: 8300000, guid: 069cca3b28bd45e489271d109d6cad0e, type: 3}
+  normalShotVolume: 0.7
+  fuelExplosionClip: {fileID: 8300000, guid: cb004d5d1130a884f8541a41966019be, type: 3}
+  fuelExplosionVolume: 0.85
+  rocketExplosionClip: {fileID: 8300000, guid: b7eeebacad86abc47b7ecf47a909b19c, type: 3}
+  rocketExplosionVolume: 0.85
+  poolSize: 12
+  hitDebounceSeconds: 0.06

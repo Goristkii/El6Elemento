@@ -26,13 +26,23 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float intervaloUltimaOleada = 0.7f;
     [Tooltip("Pausa (segundos) entre el final de una oleada y el inicio de la siguiente.")]
     [SerializeField] private float pausaEntreOleadas = 3f;
+    [Tooltip("Si está activo, la última oleada es la del jefe (solo aparece el jefe).")]
+    [SerializeField] private bool jefeEnUltimaOleada = true;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI textoOleada;   // "WaveNumber"
     [SerializeField] private Slider barraVida;              // "Live"
 
+    [Header("Transición a Fase 2")]
+    [SerializeField] private string escenaFasePlataformas = "Plataformer";
+    [SerializeField] private float pausaTrasJefeDerrotado = 1.2f;
+    [SerializeField] private float duracionFadeSalida = 0.6f;
+    [SerializeField] private float duracionFadeEntrada = 0.5f;
+
     private int vida;
     private bool jugadorMuerto;
+    private bool jefeDerrotado;
+    private bool transicionIniciada;
     private int puntuacion = 0;
 
     private int oleadaActual = 0;
@@ -44,6 +54,8 @@ public class GameManager : MonoBehaviour
     public int Vida => vida;
     public int VidaMaxima => vidaMaxima;
     public bool JugadorMuerto => jugadorMuerto;
+    public bool JefeDerrotado => jefeDerrotado;
+    public bool TransicionIniciada => transicionIniciada;
     public int Puntuacion => puntuacion;
     public int TotalOleadas => totalOleadas;
     public int OleadaActual => oleadaActual;
@@ -55,23 +67,19 @@ public class GameManager : MonoBehaviour
     public event Action<int> OnVidaCambiada;
     /// <summary>Se lanza cuando la vida llega a 0, antes de reiniciar la escena.</summary>
     public event Action OnJugadorMuerto;
-    /// <summary>Se lanza al terminar la última oleada. Aquí aparecerá el jefe / planeta.</summary>
+    /// <summary>Se lanza al terminar la última oleada tras derrotar al jefe.</summary>
     public event Action OnNivelCompletado;
 
     private void Awake()
     {
-        // Patrón singleton: solo puede existir un GameManager a la vez.
+        // Singleton por escena: evita estado obsoleto o suscripciones viejas al volver al menú o pasar a Fase 2.
         if (Instancia != null && Instancia != this)
         {
-            // Al recargar la escena, el GameManager persistente sigue vivo con referencias de UI antiguas:
-            // le pasamos las de la escena nueva antes de destruir esta copia.
-            Instancia.ReasignarUI(textoOleada, barraVida);
             Destroy(gameObject);
             return;
         }
         Instancia = this;
         vida = vidaMaxima;
-        DontDestroyOnLoad(gameObject); // Sobrevive al cambio de escena
     }
 
     private void Start()
@@ -80,20 +88,19 @@ public class GameManager : MonoBehaviour
         ActualizarUI();
     }
 
-    private void ReasignarUI(TextMeshProUGUI oleada, Slider barra)
+    private void OnDestroy()
     {
-        textoOleada = oleada;
-        barraVida = barra;
-        ActualizarUI();
+        if (Instancia == this) Instancia = null;
     }
 
     // ---------- Salud del jugador ----------
 
     public void RecibirDanio(int cantidad)
     {
-        if (jugadorMuerto || cantidad <= 0) return;
+        if (jugadorMuerto || NivelCompletado || transicionIniciada || cantidad <= 0) return;
 
         vida = Mathf.Clamp(vida - cantidad, 0, vidaMaxima);
+        SoundEffectsManager.Instance?.PlayHit();
         ActualizarVidaUI();
         OnVidaCambiada?.Invoke(vida);
 
@@ -141,10 +148,15 @@ public class GameManager : MonoBehaviour
     public void IniciarOleada(int oleada)
     {
         oleadaActual = oleada;
-        totalEnemigosOleada = EnemigosEnOleada(oleada);
+        totalEnemigosOleada = EsOleadaJefe(oleada) ? 1 : EnemigosEnOleada(oleada); // La oleada del jefe solo tiene al jefe
         generadosOleada = 0;
         resueltosOleada = 0;
         ActualizarOleadaUI();
+    }
+
+    public bool EsOleadaJefe(int oleada)
+    {
+        return jefeEnUltimaOleada && oleada == totalOleadas;
     }
 
     public bool OleadaGenerada => generadosOleada >= totalEnemigosOleada;
@@ -161,12 +173,22 @@ public class GameManager : MonoBehaviour
         if (derrotado) derrotadosTotal++;
     }
 
+    public void NotificarJefeDerrotado()
+    {
+        if (jugadorMuerto || jefeDerrotado || NivelCompletado) return;
+        jefeDerrotado = true;
+        RegistrarEnemigoResuelto(true);
+    }
+
     public void CompletarNivel()
     {
-        if (NivelCompletado) return;
+        if (NivelCompletado || jugadorMuerto || transicionIniciada) return;
+        if (jefeEnUltimaOleada && !jefeDerrotado) return;
+
         NivelCompletado = true;
-        Debug.Log("¡Todas las oleadas completadas! Puede aparecer el jefe / planeta.");
+        Debug.Log("¡Todas las oleadas y el jefe derrotados! Iniciando transición a Plataformer.");
         OnNivelCompletado?.Invoke();
+        CargarFasePlataformas();
     }
 
     // ---------- UI ----------
@@ -180,7 +202,7 @@ public class GameManager : MonoBehaviour
     private void ActualizarOleadaUI()
     {
         if (textoOleada != null)
-            textoOleada.text = "Wave " + Mathf.Max(1, oleadaActual) + "/" + totalOleadas;
+            textoOleada.text = "Oleada " + Mathf.Max(1, oleadaActual) + "/" + totalOleadas;
     }
 
     private void ActualizarVidaUI()
@@ -197,20 +219,21 @@ public class GameManager : MonoBehaviour
 
     private void ReiniciarPartida()
     {
-        vida = vidaMaxima;
-        jugadorMuerto = false;
-        puntuacion = 0;
-        oleadaActual = 0;
-        totalEnemigosOleada = 0;
-        generadosOleada = 0;
-        resueltosOleada = 0;
-        derrotadosTotal = 0;
-        NivelCompletado = false;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (transicionIniciada) return;
+        GameplayPauseAndInstructions.SkipNextPhase1InstructionsForRetry();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void CargarFasePlataformas()
     {
-        SceneManager.LoadScene("FasePlataformas");
+        if (transicionIniciada || jugadorMuerto) return;
+        transicionIniciada = true;
+        TurnCombatManager.ClearPendingInitialLevel();
+
+        SceneTransitionManager.EnsureInstance().TransitionToScene(
+            escenaFasePlataformas,
+            delayBeforeFade: pausaTrasJefeDerrotado,
+            fadeOutDuration: duracionFadeSalida,
+            fadeInDuration: duracionFadeEntrada);
     }
 }

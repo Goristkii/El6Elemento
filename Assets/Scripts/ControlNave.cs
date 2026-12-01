@@ -27,6 +27,7 @@ public class ControlNave : MonoBehaviour
     [SerializeField] private float dashDuration = 0.12f;
     [Tooltip("Tiempo de enfriamiento entre dashes en segundos.")]
     [SerializeField] private float dashCooldown = 0.8f;
+    [SerializeField] private DashElectricVFX dashVFX;
 
     [Header("Disparo")]
     [SerializeField] private GameObject proyectilPrefab;
@@ -45,11 +46,31 @@ public class ControlNave : MonoBehaviour
     [Tooltip("Ángulo (grados) de las balas laterales del disparo triple.")]
     [SerializeField] private float anguloDispersion = 8f;
 
-    [Header("Plazma (láser perforante)")]
+    [Header("Plazma (Carga + Haz Instantáneo)")]
     [SerializeField] private GameObject laserPrefab;
-    [Tooltip("Disparos de láser que se obtienen al recoger Plazma.")]
+    [Tooltip("Objeto visual LazerGun sobre la nave (visible solo cuando hay munición de plasma).")]
+    [SerializeField] private GameObject lazerGun;
+    [Tooltip("Punto de origen del láser (LazerPoint).")]
+    [SerializeField] private Transform lazerPoint;
+    [Tooltip("Efecto visual de carga acoplado a LazerPoint (p. ej. el objeto Plazma o un brillo).")]
+    [SerializeField] private GameObject efectoCargaPlasma;
+    [Tooltip("Disparos de láser que se obtienen al recoger Plazma (máx. 5).")]
     [SerializeField] private int municionPlasma = 5;
+    [Tooltip("Daño perforante único que recibe cada enemigo/jefe atravesado por el haz.")]
+    [SerializeField] private int danioPlasma = 18;
+    [Tooltip("Segundos de carga brillante en LazerPoint antes de disparar el haz.")]
+    [SerializeField] private float tiempoCargaPlasma = 0.25f;
+    [Tooltip("Segundos que tarda el haz en desvanecerse en el mundo.")]
+    [SerializeField] private float duracionHazPlasma = 0.25f;
+    [Tooltip("Ventana inicial (segundos) durante la cual el núcleo visible del haz sigue aplicando daño único a enemigos que entren.")]
+    [SerializeField] private float duracionActivaHaz = 0.14f;
+    [Tooltip("Altura/grosor del haz en unidades de mundo.")]
+    [SerializeField] private float grosorHazPlasma = 0.45f;
     [SerializeField] private float velocidadLaser = 25f;
+
+    [Header("UI Barra de Láser (Lazer0 .. Lazer5)")]
+    [Tooltip("Los 6 objetos de imagen dentro de LazerBar para 0, 1, 2, 3, 4 y 5 cargas.")]
+    [SerializeField] private GameObject[] nivelesBarraLaser = new GameObject[6];
 
     [Header("Estados visuales: [0] Normal, [1] Dañado 1, [2] Dañado 2")]
     [SerializeField] private GameObject[] spritesBase = new GameObject[3];
@@ -70,7 +91,11 @@ public class ControlNave : MonoBehaviour
     private float fireTimer = 0f;
     private float dashCooldownTimer = 0f;
     private bool estaHaciendoDash = false;
+    private Coroutine rutinaDash;
     private int plasmaRestante = 0; // Munición de láser restante (0 = arma normal)
+    private bool cargandoPlasma = false;
+    private int hacesActivos = 0;
+    private Coroutine rutinaCargaPlasma;
     private int estadoVisual = 0;
     private bool muerto = false;
     private Vector2 mitadTamano; // Mitad del tamaño de la nave (en unidades de mundo)
@@ -79,6 +104,22 @@ public class ControlNave : MonoBehaviour
     {
         controles = new ControlesJuego();
         if (camara == null) camara = Camera.main;
+        if (dashVFX == null) dashVFX = GetComponent<DashElectricVFX>();
+
+        if (lazerGun == null)
+        {
+            Transform t = transform.Find("LazerGun");
+            if (t != null) lazerGun = t.gameObject;
+        }
+        if (lazerPoint == null) lazerPoint = transform.Find("LazerPoint");
+        if (efectoCargaPlasma == null)
+        {
+            Transform t = transform.Find("Plazma");
+            if (t != null) efectoCargaPlasma = t.gameObject;
+        }
+        BuscarBarraLaserSiFalta();
+
+        ResetearEstadoPlasma(reiniciarMunicion: true);
         CalcularTamano();
     }
 
@@ -90,11 +131,14 @@ public class ControlNave : MonoBehaviour
     private void OnDisable()
     {
         controles.Jugador.Disable();
-        estaHaciendoDash = false;
+        DetenerDash();
+        ResetearEstadoPlasma(reiniciarMunicion: false);
     }
 
     private void Start()
     {
+        ResetearEstadoPlasma(reiniciarMunicion: true);
+
         GameManager gm = GameManager.Instancia;
         if (gm != null)
         {
@@ -116,7 +160,7 @@ public class ControlNave : MonoBehaviour
 
     private void Update()
     {
-        if (muerto) return;
+        if (muerto || GameplayPauseAndInstructions.IsGameplayFrozen) return;
 
         Vector2 direccion = controles.Jugador.Movimiento.ReadValue<Vector2>();
 
@@ -129,7 +173,7 @@ public class ControlNave : MonoBehaviour
             Vector2 dirDash = direccion.sqrMagnitude > (umbralInput * umbralInput)
                 ? direccion.normalized
                 : Vector2.right;
-            StartCoroutine(DashCoroutine(dirDash));
+            rutinaDash = StartCoroutine(DashCoroutine(dirDash));
         }
 
         if (!estaHaciendoDash) MovimientoNave(direccion);
@@ -138,11 +182,11 @@ public class ControlNave : MonoBehaviour
 
         // Disparo continuo y sprite de disparo mientras se mantiene presionado el botón
         bool disparando = controles.Jugador.Disparar.IsPressed();
-        ActualizarSpriteNave(disparando);
+        ActualizarSpriteNave(disparando || cargandoPlasma);
         ActualizarLlamas(direccion);
 
         fireTimer -= Time.deltaTime;
-        if (disparando && fireTimer <= 0f)
+        if (disparando && fireTimer <= 0f && !cargandoPlasma)
         {
             Disparar();
             fireTimer = CadenciaActual();
@@ -158,10 +202,13 @@ public class ControlNave : MonoBehaviour
     {
         estaHaciendoDash = true;
         dashCooldownTimer = dashCooldown;
+        SoundEffectsManager.Instance?.PlayDash();
 
         float duracion = Mathf.Max(0.01f, dashDuration);
         float velocidadDash = dashDistance / duracion;
         float tiempoTranscurrido = 0f;
+
+        dashVFX?.IniciarDash(duracion, ObtenerSpriteActivo, direccionDash);
 
         while (tiempoTranscurrido < duracion)
         {
@@ -176,7 +223,40 @@ public class ControlNave : MonoBehaviour
         }
 
         LimitarAPantalla();
+        dashVFX?.FinalizarDash(ObtenerSpriteActivo);
         estaHaciendoDash = false;
+        rutinaDash = null;
+    }
+
+    private void DetenerDash()
+    {
+        if (rutinaDash != null)
+        {
+            StopCoroutine(rutinaDash);
+            rutinaDash = null;
+        }
+        estaHaciendoDash = false;
+        dashVFX?.DetenerSpawning();
+    }
+
+    /// <summary>Devuelve el SpriteRenderer activo actual de la nave (normal/dañado y base/disparo).</summary>
+    public SpriteRenderer ObtenerSpriteActivo()
+    {
+        GameObject disparo = Elemento(spritesDisparo, estadoVisual);
+        if (disparo != null && disparo.activeInHierarchy)
+        {
+            SpriteRenderer srDisparo = disparo.GetComponent<SpriteRenderer>();
+            if (srDisparo != null) return srDisparo;
+        }
+
+        GameObject baseObj = Elemento(spritesBase, estadoVisual);
+        if (baseObj != null)
+        {
+            SpriteRenderer srBase = baseObj.GetComponent<SpriteRenderer>();
+            if (srBase != null) return srBase;
+        }
+
+        return GetComponentInChildren<SpriteRenderer>();
     }
 
     // ---------------- Estados visuales ----------------
@@ -238,8 +318,14 @@ public class ControlNave : MonoBehaviour
     {
         if (puntoDisparo == null) return;
 
-        if (plasmaRestante > 0) DispararLaser();
-        else DispararBalas();
+        if (plasmaRestante > 0)
+        {
+            if (!cargandoPlasma) rutinaCargaPlasma = StartCoroutine(RutinaDisparoPlasma());
+        }
+        else
+        {
+            DispararBalas();
+        }
     }
 
     private void DispararBalas()
@@ -275,20 +361,150 @@ public class ControlNave : MonoBehaviour
         if (rb != null) rb.linearVelocity = (Vector2)(rot * Vector3.right) * velocidadProyectil;
     }
 
-    private void DispararLaser()
+    // Secuencia de disparo Plazma:
+    // 1) Carga brillante en LazerPoint (~0.25 s, sigue a la nave mientras carga y evita dobles disparos).
+    // 2) Instancia un HazPlazma independiente en el mundo (Y bloqueada aunque el jugador se mueva).
+    // 3) HazPlazma aplica daño perforante único durante duracionActivaHaz (hitbox limitado al viewport) y se desvanece.
+    private IEnumerator RutinaDisparoPlasma()
     {
-        if (laserPrefab == null) return;
+        cargandoPlasma = true;
+        ActualizarVisualesPlasma();
 
-        plasmaRestante--; // Cada disparo consume 1 de munición; al llegar a 0 se vuelve al arma normal
-        GameObject laser = Instantiate(laserPrefab, puntoDisparo.position, puntoDisparo.rotation);
-        Rigidbody2D rb = laser.GetComponent<Rigidbody2D>();
-        if (rb != null) rb.linearVelocity = (Vector2)transform.right * velocidadLaser;
+        Transform origenT = lazerPoint != null ? lazerPoint : puntoDisparo;
+
+        // 1. Carga acoplada a LazerPoint
+        if (efectoCargaPlasma != null && origenT != null)
+        {
+            efectoCargaPlasma.transform.position = origenT.position;
+            Activar(efectoCargaPlasma, true);
+            Animator an = efectoCargaPlasma.GetComponent<Animator>();
+            if (an != null) an.Play(0, 0, 0f);
+        }
+
+        float tCarga = 0f;
+        while (tCarga < tiempoCargaPlasma)
+        {
+            if (muerto)
+            {
+                ResetearEstadoPlasma(reiniciarMunicion: false);
+                yield break;
+            }
+            if (efectoCargaPlasma != null && origenT != null)
+                efectoCargaPlasma.transform.position = origenT.position;
+
+            tCarga += Time.deltaTime;
+            yield return null;
+        }
+
+        Activar(efectoCargaPlasma, false);
+
+        // 2. Consumir 1 carga y actualizar LazerBar
+        plasmaRestante = Mathf.Max(0, plasmaRestante - 1);
+        ActualizarBarraLaserUI();
+
+        // 3. Crear haz independiente en coordenadas de mundo (sobrevive incluso si la nave muere después)
+        Vector3 origen = origenT != null ? origenT.position : transform.position;
+        Sprite spriteHaz = null;
+        int sortingOrder = 6;
+        if (laserPrefab != null)
+        {
+            SpriteRenderer prefabSR = laserPrefab.GetComponent<SpriteRenderer>();
+            if (prefabSR != null)
+            {
+                spriteHaz = prefabSR.sprite;
+                sortingOrder = prefabSR.sortingOrder;
+            }
+        }
+
+        hacesActivos++;
+        SoundEffectsManager.Instance?.PlayLazerGun();
+        GameObject hazGO = new GameObject("HazPlazma_Mundo");
+        HazPlazma haz = hazGO.AddComponent<HazPlazma>();
+        haz.Iniciar(
+            origen,
+            grosorHazPlasma,
+            duracionHazPlasma,
+            duracionActivaHaz,
+            danioPlasma,
+            camara,
+            spriteHaz,
+            sortingOrder,
+            alTerminar: () =>
+            {
+                hacesActivos = Mathf.Max(0, hacesActivos - 1);
+                if (this != null) ActualizarVisualesPlasma();
+            });
+
+        // Reinicia el temporizador de disparo para respetar la cadencia normal tras soltar el haz
+        fireTimer = CadenciaActual();
+        cargandoPlasma = false;
+        rutinaCargaPlasma = null;
+        ActualizarVisualesPlasma();
     }
 
-    /// <summary>Llamado por PowerUp (Plazma): carga la munición del láser perforante.</summary>
+    /// <summary>Llamado por PowerUp (Plazma): carga la munición del láser perforante a 5.</summary>
     public void ActivarPlasma()
     {
-        plasmaRestante = municionPlasma; // Recoger otra Plazma recarga a 5, no acumula
+        int maxBarra = (nivelesBarraLaser != null && nivelesBarraLaser.Length > 0)
+            ? nivelesBarraLaser.Length - 1
+            : municionPlasma;
+        plasmaRestante = Mathf.Clamp(municionPlasma, 0, maxBarra);
+        ActualizarVisualesPlasma();
+    }
+
+    // Restablece de forma segura el estado de carga y visibilidad de LazerGun / efectoCargaPlasma.
+    private void ResetearEstadoPlasma(bool reiniciarMunicion)
+    {
+        if (rutinaCargaPlasma != null)
+        {
+            StopCoroutine(rutinaCargaPlasma);
+            rutinaCargaPlasma = null;
+        }
+        cargandoPlasma = false;
+        hacesActivos = 0;
+        if (reiniciarMunicion) plasmaRestante = 0;
+
+        Activar(efectoCargaPlasma, false);
+        Activar(lazerGun, false);
+        ActualizarBarraLaserUI();
+    }
+
+    private void ActualizarVisualesPlasma()
+    {
+        // LazerGun permanece visible mientras quede munición, esté cargando o siga activo el último haz.
+        bool mostrarArma = !muerto && (plasmaRestante > 0 || cargandoPlasma || hacesActivos > 0);
+        Activar(lazerGun, mostrarArma);
+        ActualizarBarraLaserUI();
+    }
+
+    private void ActualizarBarraLaserUI()
+    {
+        if (!gameObject.scene.isLoaded) return;
+
+        BuscarBarraLaserSiFalta();
+        if (nivelesBarraLaser == null || nivelesBarraLaser.Length == 0) return;
+
+        int indiceActivo = Mathf.Clamp(plasmaRestante, 0, nivelesBarraLaser.Length - 1);
+        for (int i = 0; i < nivelesBarraLaser.Length; i++)
+        {
+            Activar(nivelesBarraLaser[i], i == indiceActivo);
+        }
+    }
+
+    private void BuscarBarraLaserSiFalta()
+    {
+        if (!Application.isPlaying || !gameObject.scene.isLoaded || !gameObject.activeInHierarchy) return;
+        if (nivelesBarraLaser != null && nivelesBarraLaser.Length > 0 && nivelesBarraLaser[0] != null) return;
+
+        GameObject barra = GameObject.Find("LazerBar");
+        if (barra == null) return;
+
+        nivelesBarraLaser = new GameObject[6];
+        for (int i = 0; i < 6; i++)
+        {
+            Transform t = barra.transform.Find("Lazer" + i);
+            if (t != null) nivelesBarraLaser[i] = t.gameObject;
+        }
     }
 
     /// <summary>Llamado por PowerUp (CapsulPistol): sube un nivel de arma (máx. 3).</summary>
@@ -314,6 +530,8 @@ public class ControlNave : MonoBehaviour
         muerto = true;
 
         Efectos.Crear(bigExplosionPrefab, transform.position, duracionBigExplosion);
+        DetenerDash();
+        ResetearEstadoPlasma(reiniciarMunicion: true);
 
         for (int i = 0; i < 3; i++)
         {
